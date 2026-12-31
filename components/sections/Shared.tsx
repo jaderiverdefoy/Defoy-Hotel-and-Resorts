@@ -10,11 +10,11 @@ import {
   gallery,
   homeGallery,
   img,
-  journalPosts,
   principles,
   stats,
   stays,
 } from "@/lib/content";
+import { getLatestPosts } from "@/lib/posts";
 
 type ImgKey = keyof typeof img;
 
@@ -474,16 +474,20 @@ export function ExperienceList() {
   );
 }
 
-export function JournalCards() {
+export async function JournalCards() {
+  const posts = await getLatestPosts(3);
   return (
     <div className="jg">
-      {journalPosts.map((post) => (
+      {posts.map((post) => (
         <TLink className="jc" href={`/post/${post.slug}`} key={post.slug}>
-          <div className="rv"><Bg k={post.image} /></div>
+          <div className="rv">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.image} alt={post.imageAlt} loading="lazy" />
+          </div>
           <div className="jb">
-            <small>Travel guide · {post.date}</small>
+            <small>{post.category} · {post.date}</small>
             <h3>{post.title}</h3>
-            <p>{post.description}</p>
+            <p>{post.excerpt}</p>
           </div>
         </TLink>
       ))}

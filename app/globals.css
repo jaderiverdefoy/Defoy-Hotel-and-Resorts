@@ -268,6 +268,8 @@ nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
 .jc { position: relative; display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 28px; transition: transform .7s cubic-bezier(.2,.8,.2,1) }
 .jc:hover { transform: translateY(-8px) }
 .jc .rv { aspect-ratio: 16/10; overflow: hidden; border-radius: 12px }
+.jc .rv img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.8,.2,1) }
+.jc:hover .rv img { transform: scale(1.07) }
 .jc .im { transition: transform 1.4s cubic-bezier(.2,.8,.2,1) }
 .jc:hover .im { transform: scale(1.07) }
 .jc .ar { position: absolute; top: 14px; right: 14px; z-index: 3; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(250,247,242,.5); background: rgba(36,28,14,.28); color: var(--iv); font-size: 16px; transition: background .4s, color .4s, border-color .4s }
